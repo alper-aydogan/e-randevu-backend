@@ -1,14 +1,9 @@
 package com.alper.e_randevu.controller;
-
-// Kendi yazdığın sınıfların importları
 import com.alper.e_randevu.dto.PatientRequestDto;
 import com.alper.e_randevu.entity.Patient;
 import com.alper.e_randevu.service.PatientService;
-
-// Spring Framework ve Java standart kütüphaneleri
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController

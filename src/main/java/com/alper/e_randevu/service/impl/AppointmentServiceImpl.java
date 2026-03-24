@@ -1,9 +1,10 @@
 package com.alper.e_randevu.service.impl;
-
+import com.alper.e_randevu.exception.ResourceNotFoundException;
 import com.alper.e_randevu.dto.AppointmentRequestDto;
 import com.alper.e_randevu.entity.Appointment;
 import com.alper.e_randevu.entity.Doctor;
 import com.alper.e_randevu.entity.Patient;
+import com.alper.e_randevu.exception.ResourceNotFoundException;
 import com.alper.e_randevu.repository.AppointmentRepository;
 import com.alper.e_randevu.repository.DoctorRepository;
 import com.alper.e_randevu.repository.PatientRepository;
@@ -34,9 +35,9 @@ public class AppointmentServiceImpl implements AppointmentService {
     public Appointment saveAppointment(AppointmentRequestDto dto) {
         // 1. Temel Kontroller
         Doctor doctor = doctorRepository.findById(dto.getDoctorId())
-                .orElseThrow(() -> new RuntimeException("Doktor bulunamadı!"));
+                .orElseThrow(() -> new ResourceNotFoundException("Doktor bulunamadı!"));
         Patient patient = patientRepository.findById(dto.getPatientId())
-                .orElseThrow(() -> new RuntimeException("Hasta bulunamadı!"));
+                .orElseThrow(() -> new ResourceNotFoundException("Hasta bulunamadı! ID: " + dto.getPatientId()));
 
         // 2. Geçmiş Tarih Kontrolü
         if (dto.getDate().isBefore(LocalDate.now())) {
